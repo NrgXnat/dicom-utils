@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuite failures="0" time="0.203" errors="7" skipped="0" tests="7" name="org.dcm4che2.net.NetworkApplicationEntityBuilderTest">
+  <properties>
+    <property name="java.vendor" value="Sun Microsystems Inc."/>
+    <property name="env.SYSTEMROOT" value="C:\WINDOWS"/>
+    <property name="localRepository" value="C:\Documents and Settings\karchie\.m2\repository"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.management.compiler" value="HotSpot Client Compiler"/>
+    <property name="env.PROMPT" value="$P$G"/>
+    <property name="env.TERMCAP" value="xterm-r6|xterm|xterm X11R6 version:am:km:mi:ms:xn:co#80:it#8:li#24:AL=\E[%dL:DC=\E[%dP:DL=\E[%dM:DO=\E[%dB:LE=\E[%dD:RI=\E[%dC:UP=\E[%dA:ae=^O:al=\E[L:as=^N:bl=^G:cd=\E[J:ce=\E[K:cl=\E[H\E[2J:cm=\E[%i%d;%dH:cr=^M:cs=\E[%i%d;%dr:ct=\E[3g:dc=\E[P:dl=\E[M:do=^J:ei=\E[4l:ho=\E[H:im=\E[4h:is=\E7\E[r\E[m\E[?7h\E[?1;3;4;6l\E[4l\E8\E&gt;:k1=\EOP:k2=\EOQ:k3=\EOR:k4=\EOS:k5=\E[15~:k6=\E[17~:k7=\E[18~:k8=\E[19~:k9=\E[20~:kD=\E[3~:kI=\E[2~:kN=\E[6~:kP=\E[5~:kd=\EOB:ke=\E[?1l\E&gt;:kh=\E[1~:kl=\EOD:kr=\EOC:ks=\E[?1h\E=:ku=\EOA:le=^H:md=\E[1m:me=\E[m:mr=\E[7m:nd=\E[C:rc=\E8:sc=\E7:se=\E[m:sf=^J:so=\E[7m:sr=\EM:ta=^I:te=\E[2J\E[?47l\E8:ti=\E7\E[?47h:ue=\E[m:up=\E[A:us=\E[4m:kb=\010:"/>
+    <property name="os.name" value="Windows XP"/>
+    <property name="env.FP_NO_HOST_CHECK" value="NO"/>
+    <property name="sun.boot.class.path" value="C:\Progra~1\Java\jdk1.6.0\jre\lib\resources.jar;C:\Progra~1\Java\jdk1.6.0\jre\lib\rt.jar;C:\Progra~1\Java\jdk1.6.0\jre\lib\sunrsasign.jar;C:\Progra~1\Java\jdk1.6.0\jre\lib\jsse.jar;C:\Progra~1\Java\jdk1.6.0\jre\lib\jce.jar;C:\Progra~1\Java\jdk1.6.0\jre\lib\charsets.jar;C:\Progra~1\Java\jdk1.6.0\jre\classes"/>
+    <property name="env.COMPUTERNAME" value="NILPC135"/>
+    <property name="env.PWD" value="/cygdrive/c/Documents and Settings/karchie/src/DicomUtils/trunk"/>
+    <property name="env.MAKE_MODE" value="unix"/>
+    <property name="env.SONICCENTRAL" value="C:\Program Files\Common Files\Sonic Shared\Sonic Central\"/>
+    <property name="env.ALLUSERSPROFILE" value="C:\Documents and Settings\All Users"/>
+    <property name="sun.desktop" value="windows"/>
+    <property name="java.vm.specification.vendor" value="Sun Microsystems Inc."/>
+    <property name="java.runtime.version" value="1.6.0-b105"/>
+    <property name="env.HOMEPATH" value="\Documents and Settings\karchie"/>
+    <property name="env.XTERM_VERSION" value="Cygwin 6.8.99.901(229)"/>
+    <property name="env.DISPLAY" value="127.0.0.1:0.0"/>
+    <property name="env.DCM4CHE_HOME" value="C:\CYGWIN\USR\LOCAL\SHARE\DCM4CHE-2.0.7"/>
+    <property name="user.name" value="karchie"/>
+    <property name="env._" value="/usr/local/bin/mvn"/>
+    <property name="env.XTERM_SHELL" value="/bin/bash"/>
+    <property name="env.USER" value="karchie"/>
+    <property name="env.QTJAVA" value="C:\Program Files\Java\jre1.6.0_07\lib\ext\QTJava.zip"/>
+    <property name="env.PATH" value="C:\cygwin\usr\local\bin;C:\cygwin\bin;C:\cygwin\bin;C:\cygwin\usr\X11R6\bin;c:\Tcl\bin;c:\Program Files\DVT\bin;c:\Sun\share\lib;c:\Sun\share\bin;c:\Progra~1\Java\jdk1.6.0\bin;c:\Sun\MessageQueue\lib;c:\Sun\MessageQueue\bin;c:\Program Files\Common Files\VERITAS Shared;c:\PROGRA~1\VERITAS\NetBackup\bin;c:\WINDOWS\system32;c:\WINDOWS;c:\WINDOWS\System32\Wbem;c:\Program Files\ATI Technologies\ATI Control Panel;c:\Program Files\XSV;c:\Program Files\QuickTime\QTSystem\;c:\Sun\jwsdp-2.0\jwsdp-shared\bin;c:\Sun\AppServer\bin;c:\Program Files\PostgreSQL\8.1\bin;C:\cygwin\USR\LOCAL\SHARE\DCM4CHE-2.0.7\BIN;c:\apache-ant-1.6.5\BIN;c:\Program Files\Apache Software Foundation\Maven 1.0.2\BIN;c:\Progra~1\MySQL\MySQL Server 5.0\BIN;C:\cygwin\usr\X11R6\bin;C:\cygwin\usr\X11R6\bin"/>
+    <property name="user.language" value="en"/>
+    <property name="env.WINDIR" value="C:\WINDOWS"/>
+    <property name="sun.boot.library.path" value="C:\Progra~1\Java\jdk1.6.0\jre\bin"/>
+    <property name="env.MYSQL_HOME" value="C:\Progra~1\MySQL\MySQL Server 5.0"/>
+    <property name="classworlds.conf" value="c:\cygwin\usr\local\share\apache-maven-2.0.9\bin\..\bin\m2.conf"/>
+    <property name="java.version" value="1.6.0"/>
+    <property name="env.PROCESSOR_IDENTIFIER" value="x86 Family 15 Model 4 Stepping 7, GenuineIntel"/>
+    <property name="user.timezone" value="America/Chicago"/>
+    <property name="env.TEMP" value="c:\DOCUME~1\karchie\LOCALS~1\Temp"/>
+    <property name="sun.arch.data.model" value="32"/>
+    <property name="java.endorsed.dirs" value="C:\Progra~1\Java\jdk1.6.0\jre\lib\endorsed"/>
+    <property name="env.JDK_HOME" value="C:\Progra~1\Java\jdk1.6.0"/>
+    <property name="sun.cpu.isalist" value=""/>
+    <property name="env.HOMEDRIVE" value="C:"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="file.encoding.pkg" value="sun.io"/>
+    <property name="env.SHLVL" value="1"/>
+    <property name="env.SYSTEMDRIVE" value="C:"/>
+    <property name="env.HOSTNAME" value="NILPC135"/>
+    <property name="file.separator" value="\"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.class.version" value="50.0"/>
+    <property name="user.country" value="US"/>
+    <property name="env.PRINTER" value="\\nildc02\Wimpy"/>
+    <property name="java.home" value="C:\Progra~1\Java\jdk1.6.0\jre"/>
+    <property name="env.APPDATA" value="C:\Documents and Settings\karchie\Application Data"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="env.OS" value="Windows_NT"/>
+    <property name="env.LOGNAME" value="karchie"/>
+    <property name="os.version" value="5.1"/>
+    <property name="path.separator" value=";"/>
+    <property name="java.vm.version" value="1.6.0-b105"/>
+    <property name="env.USERPROFILE" value="C:\Documents and Settings\karchie"/>
+    <property name="user.variant" value=""/>
+    <property name="env.JAVA_HOME" value="C:\Progra~1\Java\jdk1.6.0"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="env.TERM" value="xterm"/>
+    <property name="env.TMP" value="c:\WINDOWS\TEMP"/>
+    <property name="env.PROGRAMFILES" value="C:\Program Files"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="env.MANPATH" value="/usr/local/man:/usr/share/man:/usr/man::/usr/ssl/man"/>
+    <property name="user.home" value="C:\Documents and Settings\karchie"/>
+    <property name="env.COMMONPROGRAMFILES" value="C:\Program Files\Common Files"/>
+    <property name="env.SESSIONNAME" value="Console"/>
+    <property name="env.OLDPWD" value="/cygdrive/c/Documents and Settings/karchie/src/DicomUtils"/>
+    <property name="java.specification.vendor" value="Sun Microsystems Inc."/>
+    <property name="env.CLASSPATH" value=".;C:\Sun\share\lib\saaj-impl.jar;C:\Sun\share\lib\saaj-api.jar;C:\Sun\share\lib\jhall.jar;C:\Sun\share\lib\activation.jar;C:\Sun\share\lib\mail.jar;C:\Program Files\Java\jre1.6.0_07\lib\ext\QTJava.zip"/>
+    <property name="env.M2_HOME" value="c:\cygwin\usr\local\share\apache-maven-2.0.9\bin\.."/>
+    <property name="env.WINDOWID" value="2097165"/>
+    <property name="java.vendor.url" value="http://java.sun.com/"/>
+    <property name="java.library.path" value="C:\Progra~1\Java\jdk1.6.0\bin;.;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\cygwin\usr\local\bin;C:\cygwin\bin;C:\cygwin\bin;C:\cygwin\usr\X11R6\bin;c:\Tcl\bin;c:\Program Files\DVT\bin;c:\Sun\share\lib;c:\Sun\share\bin;c:\Progra~1\Java\jdk1.6.0\bin;c:\Sun\MessageQueue\lib;c:\Sun\MessageQueue\bin;c:\Program Files\Common Files\VERITAS Shared;c:\PROGRA~1\VERITAS\NetBackup\bin;c:\WINDOWS\system32;c:\WINDOWS;c:\WINDOWS\System32\Wbem;c:\Program Files\ATI Technologies\ATI Control Panel;c:\Program Files\XSV;c:\Program Files\QuickTime\QTSystem\;c:\Sun\jwsdp-2.0\jwsdp-shared\bin;c:\Sun\AppServer\bin;c:\Program Files\PostgreSQL\8.1\bin;C:\cygwin\USR\LOCAL\SHARE\DCM4CHE-2.0.7\BIN;c:\apache-ant-1.6.5\BIN;c:\Program Files\Apache Software Foundation\Maven 1.0.2\BIN;c:\Progra~1\MySQL\MySQL Server 5.0\BIN;C:\cygwin\usr\X11R6\bin;C:\cygwin\usr\X11R6\bin"/>
+    <property name="env.NUMBER_OF_PROCESSORS" value="2"/>
+    <property name="env.USERDNSDOMAIN" value="NEUROIMAGE.WUSTL.EDU"/>
+    <property name="env.MAVEN_CMD_LINE_ARGS" value="test"/>
+    <property name="java.vm.vendor" value="Sun Microsystems Inc."/>
+    <property name="env.XTERM_LOCALE" value="C"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="maven.home" value="c:\cygwin\usr\local\share\apache-maven-2.0.9\bin\.."/>
+    <property name="java.class.path" value="c:\cygwin\usr\local\share\apache-maven-2.0.9\bin\..\boot\classworlds-1.1.jar"/>
+    <property name="env.CVS_RSH" value="/bin/ssh"/>
+    <property name="env.MAVEN_JAVA_EXE" value="&quot;C:\Progra~1\Java\jdk1.6.0\bin\java.exe&quot;"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="env.LOGONSERVER" value="\\NILDC01"/>
+    <property name="java.vm.specification.version" value="1.0"/>
+    <property name="env.PROCESSOR_ARCHITECTURE" value="x86"/>
+    <property name="sun.os.patch.level" value="Service Pack 3"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="env.HOME" value="c:\Documents and Settings\karchie"/>
+    <property name="env.ANT_HOME" value="C:\apache-ant-1.6.5"/>
+    <property name="surefire.test.class.path" value="c:\Documents and Settings\karchie\src\DicomUtils\trunk\target\test-classes;c:\Documents and Settings\karchie\src\DicomUtils\trunk\target\classes;C:\Documents and Settings\karchie\.m2\repository\junit\junit\3.8.1\junit-3.8.1.jar;C:\Documents and Settings\karchie\.m2\repository\org\dcm4che\dcm4che-core\2.0.15\dcm4che-core-2.0.15.jar;C:\Documents and Settings\karchie\.m2\repository\org\dcm4che\dcm4che-net\2.0.15\dcm4che-net-2.0.15.jar;"/>
+    <property name="java.io.tmpdir" value="c:\WINDOWS\TEMP\"/>
+    <property name="env.PROCESSOR_REVISION" value="0407"/>
+    <property name="java.vendor.url.bug" value="http://java.sun.com/cgi-bin/bugreport.cgi"/>
+    <property name="env.SSH_AUTH_SOCK" value="c:/windows/temp/.ssh-socket"/>
+    <property name="env.COMSPEC" value="C:\WINDOWS\system32\cmd.exe"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="os.arch" value="x86"/>
+    <property name="java.ext.dirs" value="C:\Progra~1\Java\jdk1.6.0\jre\lib\ext;C:\WINDOWS\Sun\Java\lib\ext"/>
+    <property name="user.dir" value="c:\Documents and Settings\karchie\src\DicomUtils\trunk"/>
+    <property name="env.MAVEN_HOME" value="C:\Program Files\Apache Software Foundation\Maven 1.0.2"/>
+    <property name="env.PS1" value="\[\e]0;\w\a\]\n\[\e[32m\]\u@\h \[\e[33m\]\w\[\e[0m\]\n\$ "/>
+    <property name="env.INFOPATH" value="/usr/local/info:/usr/share/info:/usr/info:"/>
+    <property name="line.separator" value="
+"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) Client VM"/>
+    <property name="env.CLASSWORLDS_JAR" value="&quot;c:\cygwin\usr\local\share\apache-maven-2.0.9\bin\..\boot\classworlds-1.1.jar&quot;"/>
+    <property name="env.PATHEXT" value=".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.tcl"/>
+    <property name="basedir" value="c:\Documents and Settings\karchie\src\DicomUtils\trunk"/>
+    <property name="env.ERROR_CODE" value="0"/>
+    <property name="env.USERNAME" value="karchie"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="env.USERDOMAIN" value="NEUROIMAGE"/>
+    <property name="java.specification.version" value="1.6"/>
+    <property name="env.PROCESSOR_LEVEL" value="15"/>
+  </properties>
+  <testcase time="0.047" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testNetworkApplicationEntityBuilder">
+    <error message="org/slf4j/LoggerFactory" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: org/slf4j/LoggerFactory
+	at org.dcm4che2.net.NetworkApplicationEntity.&lt;clinit&gt;(NetworkApplicationEntity.java:87)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testNetworkApplicationEntityBuilder(NetworkApplicationEntityBuilderTest.java:33)
+</error>
+  </testcase>
+  <testcase time="0" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testBuild">
+    <error message="Could not initialize class org.dcm4che2.net.NetworkApplicationEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: Could not initialize class org.dcm4che2.net.NetworkApplicationEntity
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testBuild(NetworkApplicationEntityBuilderTest.java:40)
+</error>
+  </testcase>
+  <testcase time="0" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testSetAETitle">
+    <error message="Could not initialize class org.dcm4che2.net.NetworkApplicationEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: Could not initialize class org.dcm4che2.net.NetworkApplicationEntity
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testSetAETitle(NetworkApplicationEntityBuilderTest.java:50)
+</error>
+  </testcase>
+  <testcase time="0.047" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testSetNetworkConnection">
+    <error message="org/slf4j/LoggerFactory" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: org/slf4j/LoggerFactory
+	at org.dcm4che2.net.NetworkConnection.&lt;clinit&gt;(NetworkConnection.java:79)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testSetNetworkConnection(NetworkApplicationEntityBuilderTest.java:58)
+</error>
+  </testcase>
+  <testcase time="0" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testSetAssociationInitiator">
+    <error message="Could not initialize class org.dcm4che2.net.NetworkApplicationEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: Could not initialize class org.dcm4che2.net.NetworkApplicationEntity
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testSetAssociationInitiator(NetworkApplicationEntityBuilderTest.java:69)
+</error>
+  </testcase>
+  <testcase time="0" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testSetAssociationAcceptor">
+    <error message="Could not initialize class org.dcm4che2.net.NetworkApplicationEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: Could not initialize class org.dcm4che2.net.NetworkApplicationEntity
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testSetAssociationAcceptor(NetworkApplicationEntityBuilderTest.java:77)
+</error>
+  </testcase>
+  <testcase time="0" classname="org.dcm4che2.net.NetworkApplicationEntityBuilderTest" name="testSetTransferCapability">
+    <error message="Could not initialize class org.dcm4che2.net.NetworkApplicationEntity" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: Could not initialize class org.dcm4che2.net.NetworkApplicationEntity
+	at org.dcm4che2.net.NetworkApplicationEntityBuilder.&lt;init&gt;(NetworkApplicationEntityBuilder.java:14)
+	at org.dcm4che2.net.NetworkApplicationEntityBuilderTest.testSetTransferCapability(NetworkApplicationEntityBuilderTest.java:90)
+</error>
+  </testcase>
+</testsuite>
