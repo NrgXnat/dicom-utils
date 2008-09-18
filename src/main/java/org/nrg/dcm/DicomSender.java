@@ -96,15 +96,20 @@ public class DicomSender {
   
   private final Logger logger = Logger.getLogger(DicomSender.class);
 
-  private final Association assoc;
+  private Association assoc;
   private final String[] tsuids;
   
   private final int priority = 0;
+  
+  private final NetworkApplicationEntity localAE, remoteAE;
 
   public DicomSender(final NetworkApplicationEntity localAE, final NetworkApplicationEntity remoteAE)
   throws IOException,ConfigurationException,InterruptedException {
+  	this.localAE = localAE;
+  	this.remoteAE = remoteAE;
+  	
     final Device device = new Device(DEVICE_NAME);
-    device.setNetworkApplicationEntity(localAE);
+    device.setNetworkApplicationEntity(this.localAE);
     device.setNetworkConnection(localAE.getNetworkConnection());
     
     final Collection<String> tsuids = new HashSet<String>();
@@ -115,7 +120,7 @@ public class DicomSender {
     }
     this.tsuids = tsuids.toArray(new String[0]);
     
-    assoc = localAE.connect(remoteAE, new NewThreadExecutor(THREAD_EXECUTOR_NAME));
+    assoc = connect();
   }
   
   
@@ -139,6 +144,7 @@ public class DicomSender {
 		.build());
   }
 
+  
   /**
    * Lifted from DcmSnd
    * @param available
@@ -170,7 +176,24 @@ public class DicomSender {
   }
 
 
+  private Association connect() throws ConfigurationException,IOException,InterruptedException {
+  	return localAE.connect(remoteAE, new NewThreadExecutor(THREAD_EXECUTOR_NAME));
+  }
+  
+  
   public void send(final DicomObject o, String tsuid) throws IOException {
+  	if (null == assoc || !assoc.isReadyForDataTransfer()) {
+  		try {
+  			assoc = connect();
+			} catch (ConfigurationException e) {
+				logger.error("association configuration failed", e);
+				throw new IOException("unable to configure association: " + e.getMessage());
+			} catch (InterruptedException e) {
+				logger.error("unable to reopen association", e);
+				throw new IOException("thread interrupted opening association: " + e.getMessage());
+			}
+  	}
+  	
     // TODO: error checking
     final String cuid = o.getString(Tag.SOPClassUID);
     final String iuid = o.getString(Tag.SOPInstanceUID);
