@@ -26,4 +26,44 @@ public final class NetworkConnectionBuilder {
     c.setPort(port);
     return this;
   }
+  
+  public enum TlsType {
+  	NO_ENCRYPTION,
+  	TRIPLE_DES,
+  	AES
+  }
+  
+  public NetworkConnectionBuilder setTls(final TlsType tlsType) {
+  	switch (tlsType) {
+  	case NO_ENCRYPTION: c.setTlsWithoutEncyrption(); break;
+  	case TRIPLE_DES: c.setTls3DES_EDE_CBC(); break;
+  	case AES: c.setTlsAES_128_CBC(); break;
+  	}
+  	return this;
+  }
+  
+  public NetworkConnectionBuilder setTlsCipherSuite(final String...ciphers) {
+  	c.setTlsCipherSuite(ciphers);
+  	return this;
+  }
+  
+  public NetworkConnectionBuilder bar(final String...protocol) {
+  	c.setTlsProtocol(protocol);
+  	return this;
+  }
+  
+  public NetworkConnectionBuilder enableSSLv2Hello() {
+  	c.enableSSLv2Hello();
+  	return this;
+  }
+  
+  public NetworkConnectionBuilder disableSSLv2Hello() {
+  	c.disableSSLv2Hello();
+  	return this;
+  }
+  
+  public NetworkConnectionBuilder setTlsNeedClientAuth(final boolean needClientAuth) {
+  	c.setTlsNeedClientAuth(needClientAuth);
+  	return this;
+  }
 }
