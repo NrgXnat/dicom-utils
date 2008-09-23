@@ -56,6 +56,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 
+import javax.net.ssl.SSLContext;
+
 import org.dcm4che2.data.DicomObject;
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.data.UID;
@@ -212,6 +214,11 @@ public class DicomSender {
 		device.initTLS(keyStore, null == keyPass ? ksp : keyPass.toCharArray(), trustStore);
 	}
 
+	
+	public void setSSLContext(final SSLContext context) {
+		device.setSSLContext(context);
+	}
+	
 
 	/**
 	 * Lifted from DcmSnd
@@ -287,7 +294,9 @@ public class DicomSender {
 	
 	public void close() {
 		try {
-			assoc.release(false);
+			if (null != assoc) {
+				assoc.release(false);
+			}
 		} catch (InterruptedException e) {
 			logger.warn("release interrupted", e);
 		}
