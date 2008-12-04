@@ -36,7 +36,8 @@ public final class DicomUtils {
     final Iterator<?> i = items.iterator();
     assert i.hasNext();
     boolean empty = true;
-    for (Object o = i.next(); i.hasNext(); o = i.next()) {
+    while (i.hasNext()) {
+      final Object o = i.next();
       if (null != o) {
         if (!empty) sb.append(delim);
         empty = false;
