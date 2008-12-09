@@ -53,4 +53,8 @@ public final class DicomUtils {
     }
     return sb;
   }
+  
+  public static String stripTrailingChars(final String s, final char toStrip) {
+    return stripTrailingChars(new StringBuilder(s), toStrip).toString();
+  }
 }
