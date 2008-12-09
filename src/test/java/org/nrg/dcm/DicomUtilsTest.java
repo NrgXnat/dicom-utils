@@ -47,5 +47,7 @@ public class DicomUtilsTest extends TestCase {
     assertEquals("", DicomUtils.stripTrailingChars(new StringBuilder("yy"), 'y').toString());
     assertEquals("yx", DicomUtils.stripTrailingChars(new StringBuilder("yxyyy"), 'y').toString());
     assertEquals("yx", DicomUtils.stripTrailingChars(new StringBuilder("yx"), 'y').toString());
+    
+    assertEquals("x", DicomUtils.stripTrailingChars("xyy", 'y'));
   }
 }
