@@ -46,4 +46,11 @@ public final class DicomUtils {
     }
     return sb;
   }
+  
+  public static StringBuilder stripTrailingChars(final StringBuilder sb, final char toStrip) {
+    for (int i = sb.length() - 1; i >= 0 && toStrip == sb.charAt(i); i--) {
+      sb.deleteCharAt(i);
+    }
+    return sb;
+  }
 }

@@ -39,4 +39,13 @@ public class DicomUtilsTest extends TestCase {
     assertEquals("1, 2, 3", sb.toString());
   }
 
+  /**
+   * Test method for {@link org.nrg.dcm.DicomUtils#stripTrailingChars(java.lang.StringBuilder, char)}.
+   */
+  public void testStripTrailingChars() {
+    assertEquals("x", DicomUtils.stripTrailingChars(new StringBuilder("xyy"), 'y').toString());
+    assertEquals("", DicomUtils.stripTrailingChars(new StringBuilder("yy"), 'y').toString());
+    assertEquals("yx", DicomUtils.stripTrailingChars(new StringBuilder("yxyyy"), 'y').toString());
+    assertEquals("yx", DicomUtils.stripTrailingChars(new StringBuilder("yx"), 'y').toString());
+  }
 }
