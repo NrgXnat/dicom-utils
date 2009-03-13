@@ -68,10 +68,11 @@ import org.dcm4che2.net.Device;
 import org.dcm4che2.net.DataWriterAdapter;
 import org.dcm4che2.net.NewThreadExecutor;
 import org.dcm4che2.net.NetworkApplicationEntity;
-import org.dcm4che2.net.DimseRSPHandler;
 import org.dcm4che2.net.TransferCapability;
 
 import org.apache.log4j.Logger;
+
+import static org.nrg.dcm.DimseRSPStatusHandler.ServiceStatus;
 
 /**
  * @author Kevin A. Archie <karchie@npg.wustl.edu>
@@ -233,7 +234,8 @@ public class DicomSender {
   }
 
 
-  public void send(final DicomObject o, String tsuid) throws IOException {
+  public String send(final DicomObject o, String tsuid)
+  throws IOException,CStoreException {
     if (null == assoc || !assoc.isReadyForDataTransfer()) {
       try {
         assoc = connect();
@@ -253,18 +255,24 @@ public class DicomSender {
     // TODO: select transfer syntax
     tsuid = selectTransferSyntax(tsuids, tsuid);
 
-    final DimseRSPHandler rsph = new DimseRSPHandler() {
-      @Override
-      public void onDimseRSP(Association as, DicomObject cmd, DicomObject data) {
-        DicomSender.this.onDimseRSP(as, cmd, data);
-      }
-    };
+    final CStoreRSPHandler rsph = new CStoreRSPHandler();
 
     try {
       assoc.cstore(cuid, iuid, priority, new DataWriterAdapter(o), tsuid, rsph);
       assoc.waitForDimseRSP();
     } catch (InterruptedException e) {
       logger.error("send interrupted", e);
+    }
+
+    final ServiceStatus status = rsph.getStatus();
+    if (ServiceStatus.SUCCESS == status) {
+      return null;
+    } else if (ServiceStatus.WARNING == status) {
+      return rsph.toString();
+    } else if (ServiceStatus.FAILURE == status) {
+      throw new CStoreException(rsph.toString());
+    } else {
+      throw new RuntimeException("Undefined ServiceStatus " + status);
     }
   }
 
@@ -282,39 +290,5 @@ public class DicomSender {
 
   public void abort() {
     assoc.abort();
-  }
-
-  // TODO: better warning and error handling
-  private void onDimseRSP(final Association as, final DicomObject cmd, final DicomObject data) {
-    final int status = cmd.getInt(Tag.Status);
-    if (0 == status) return;  // normal return
-
-    switch (status) {
-    case 0: return;   //normal outcome
-
-    case 0xB000:
-      logger.warn("Coercion of Data Elements: " + cmd.getString(Tag.ErrorComment));
-      break;
-
-    case 0xB007:
-      logger.warn("Data Set does not match SOP Class: " + cmd.getString(Tag.ErrorComment));
-      break;
-
-    case 0xB006:
-      logger.warn("Elements Discarded: " + cmd.getString(Tag.ErrorComment));
-      break;
-
-    default:
-      if (0xA700 == (status & 0xff00)) {
-        logger.error("Refused: Out of Resources");
-      } else if (0xA900 == (status & 0xff00)) {
-        logger.error("Data Set does not match SOP class: " + cmd.getString(Tag.ErrorComment));
-      } else if (0xC000 == (status & 0xf000)) {
-        logger.error("Cannot understand: " + cmd.getString(Tag.ErrorComment));
-      } else {
-        logger.error(String.format("Unexpected RSP status %1$04x: %2s", status, cmd.getString(Tag.ErrorComment)));
-      }
-      break;
-    }
   }
 }
