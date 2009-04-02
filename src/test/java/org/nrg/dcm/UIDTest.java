@@ -24,11 +24,11 @@ public class UIDTest extends TestCase {
    * Test method for {@link org.nrg.dcm.UID#UID(java.lang.String)}.
    */
   public void testUID() throws UID.InvalidUIDException {
-    new UID("0");
-    new UID("1");
+    new UID("0.1");
     new UID("1.2.3.4.5");
     new UID("0.1.2.3.4");
     new UID("10.1.2.0.3");
+    new UID("100.1.2.0.3");
     try {
       UID bad = new UID(null);
       fail("accepted invalid UID " + bad);
@@ -39,6 +39,14 @@ public class UIDTest extends TestCase {
     } catch (UID.InvalidUIDException pass) {}
     try {
       UID bad = new UID(".");
+      fail("accepted invalid UID " + bad);
+    } catch (UID.InvalidUIDException pass) {}
+    try {
+      UID bad = new UID("1");   // must have both org root and suffix
+      fail("accepted invalid UID " + bad);
+    } catch (UID.InvalidUIDException pass) {}
+    try {
+      UID bad = new UID("1.");
       fail("accepted invalid UID " + bad);
     } catch (UID.InvalidUIDException pass) {}
     try {
