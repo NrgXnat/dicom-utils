@@ -3,7 +3,6 @@
  */
 package org.nrg.dcm;
 
-import java.util.Collection;
 import java.util.Iterator;
 
 import org.dcm4che2.data.DicomObject;
@@ -31,21 +30,62 @@ public final class DicomUtils {
     }
   }
   
-  public static StringBuilder join(final StringBuilder sb, final Collection<?> items, final String delim) {
-    if (items.isEmpty()) return sb;
-    final Iterator<?> i = items.iterator();
-    assert i.hasNext();
+  /**
+   * Appends a list of items to the given StringBuilder, separated by the given separator
+   * @param sb StringBuilder to which results will be appended
+   * @param items Iterator over objects to be appended
+   * @param separator separator between appended objects
+   * @return the provided StringBuilder
+   */
+  public static StringBuilder join(final StringBuilder sb, final Iterator<?> items, final Object separator) {
+    if (!items.hasNext()) {
+	return sb;
+    }
     boolean empty = true;
-    while (i.hasNext()) {
-      final Object o = i.next();
+    while (items.hasNext()) {
+      final Object o = items.next();
       if (null != o) {
-        if (!empty) sb.append(delim);
+        if (!empty) {
+            sb.append(separator);
+        }
         empty = false;
         sb.append(o.toString());
       }
     }
     return sb;
   }
+
+  /**
+   * Appends a list of items to the given StringBuilder, separated by the given separator
+   * @param sb StringBuilder to which results will be appended
+   * @param items Iterable containing objects to be appended
+   * @param separator separator between appended objects
+   * @return the provided StringBuilder
+   */
+  public static StringBuilder join(final StringBuilder sb, final Iterable<?> items, final Object separator) {
+      return join(sb, items.iterator(), separator);
+  }
+
+  /**
+   * Builds a String that is a list of items, separated by the given separator
+   * @param items Iterator over objects to be appended
+   * @param separator separator between appended objects
+   * @return separator-delimited list of objects
+   */
+  public static String join(final Iterator<?> items, final Object separator) {
+      return join(new StringBuilder(), items, separator).toString();
+  }
+
+  /**
+   * Builds a String that is a list of items, separated by the given separator
+   * @param items Iterable containing objects to be appended
+   * @param separator separator between appended objects
+   * @return separator-delimited list of objects
+   */
+  public static String join(final Iterable<?> items, final Object separator) {
+      return join(new StringBuilder(), items.iterator(), separator).toString();
+  }
+  
   
   public static StringBuilder stripTrailingChars(final StringBuilder sb, final char toStrip) {
     for (int i = sb.length() - 1; i >= 0 && toStrip == sb.charAt(i); i--) {
