@@ -6,6 +6,8 @@ package org.nrg.dcm;
 import java.util.Iterator;
 
 import org.dcm4che2.data.DicomObject;
+import org.dcm4che2.data.Tag;
+import org.dcm4che2.data.UID;
 
 
 /**
@@ -28,6 +30,11 @@ public final class DicomUtils {
     } else {
       return v;
     }
+  }
+  
+  public static String getTransferSyntaxUID(final DicomObject o) {
+      // Default TS UID is Implicit VR LE (PS 3.5, Section 10)
+      return getStringWithDefault(o, Tag.TransferSyntaxUID, UID.ImplicitVRLittleEndian);
   }
   
   /**
