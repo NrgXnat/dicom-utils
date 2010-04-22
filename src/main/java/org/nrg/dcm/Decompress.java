@@ -122,7 +122,6 @@ public  class Decompress {
 
     public static byte [] pdv2Bytes (PDVInputStream in, String tsuid) throws IOException {
 	DicomObject ds = in.readDataset();
-	System.out.println(" Incoming " + dicomObject2ByteStream(ds,tsuid).toByteArray().length);
 	return dicomObject2ByteStream(ds,tsuid).toByteArray();
     }
 
@@ -240,7 +239,6 @@ public  class Decompress {
 
 	//return a new dicom object created using the bytes in the output stream
 	byte [] dicom_out_bytes = baos.toByteArray();
-	System.out.println(" OutGoing " +dicom_out_bytes.length);
 	DicomObject dicom_out = bytes2DicomObject(dicom_out_bytes);
 	return dicom_out;
     }
