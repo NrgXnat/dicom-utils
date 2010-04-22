@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2008,2009 Washington University
  */
-package org.nrg.xnat;
+package org.nrg.dcm;
 
 import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
@@ -122,7 +122,8 @@ public  class Decompress {
 
     public static byte [] pdv2Bytes (PDVInputStream in, String tsuid) throws IOException {
 	DicomObject ds = in.readDataset();
-	return dicomObject2ByteArrayStream(ds,tsuid).toByteArray();
+	System.out.println(" Incoming " + dicomObject2ByteStream(ds,tsuid).toByteArray().length);
+	return dicomObject2ByteStream(ds,tsuid).toByteArray();
     }
 
     public static byte [] file2Bytes (File in) throws IOException {
@@ -132,7 +133,7 @@ public  class Decompress {
 	return dicom_out_bytes;
     }
 
-    public static ByteArrayOutputStream dicomObject2ByteArrayStream (DicomObject in, String tsuid) throws IOException {
+    public static ByteArrayOutputStream dicomObject2ByteStream (DicomObject in, String tsuid) throws IOException {
 	ByteArrayOutputStream bos = new ByteArrayOutputStream();
 	DicomOutputStream dos = new DicomOutputStream(bos);
 	in.putString(Tag.TransferSyntaxUID, VR.UI, tsuid);
@@ -196,8 +197,9 @@ public  class Decompress {
 
     public static DicomObject decompress_image (ByteArrayInputStream in, String tsuid) throws IOException {
 	// create a reader and set the input to the input stream just created.
-	DicomImageReader jpeg_reader = (DicomImageReader) new DicomImageReaderSpi().createReaderInstance();
-	jpeg_reader.setInput((ImageInputStream) ImageIO.createImageInputStream(in), true);
+	DicomImageReader reader = (DicomImageReader) new DicomImageReaderSpi().createReaderInstance();
+	reader.setInput((ImageInputStream) ImageIO.createImageInputStream(in), true);
+	System.out.println(" Reader class " + reader.getClass());
 
 	// pipe the output into a byte array through a DicomOutputStream
 	ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -210,7 +212,7 @@ public  class Decompress {
 	
 	// copy the metadata from the incoming dicom object replacing the transfer
 	// syntax with the desired outgoing transfer syntax
-	DicomStreamMetaData in_meta = (DicomStreamMetaData) jpeg_reader.getStreamMetadata();
+	DicomStreamMetaData in_meta = (DicomStreamMetaData) reader.getStreamMetadata();
 	DicomObject ds = in_meta.getDicomObject();
 	DicomStreamMetaData writeMeta = new DicomStreamMetaData();
 	DicomObject newDs = new BasicDicomObject();
@@ -218,13 +220,18 @@ public  class Decompress {
 	newDs.putString(Tag.TransferSyntaxUID, VR.UI, destinationSyntax.uid());
 	writeMeta.setDicomObject(newDs);
 	writer.prepareWriteSequence(writeMeta);
+	
+	// read and interpret the incoming image
+	int frames = ds.getInt(Tag.NumberOfFrames, 1);
+	for (int i = 0; i < frames ; i++) {
+	    WritableRaster r = (WritableRaster) reader.readRaster(i, null);
+	    ColorModel cm = ColorModelFactory.createColorModel(ds);
+	    BufferedImage bi = new BufferedImage(cm,r,false,null);
+	    IIOImage iio = new IIOImage(bi,null,null);
+	    writer.writeToSequence(iio,null);   
+	}
 
-	// read and interpret the incoming image 
-	WritableRaster r = (WritableRaster) jpeg_reader.readRaster(0, null);
-	ColorModel cm = ColorModelFactory.createColorModel(ds);
-	BufferedImage bi = new BufferedImage(cm,r,false,null);
-	IIOImage iio = new IIOImage(bi,null,null);
-	writer.writeToSequence(iio,null);
+	// close off the image with a Delimitation item.
 	writer.endWriteSequence();
 
 	// close the output and input streams
@@ -233,6 +240,7 @@ public  class Decompress {
 
 	//return a new dicom object created using the bytes in the output stream
 	byte [] dicom_out_bytes = baos.toByteArray();
+	System.out.println(" OutGoing " +dicom_out_bytes.length);
 	DicomObject dicom_out = bytes2DicomObject(dicom_out_bytes);
 	return dicom_out;
     }
