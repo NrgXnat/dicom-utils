@@ -76,7 +76,7 @@ public final class DicomUtils {
           }
         } catch (IOException e) {
           throw e;
-        } catch (Exception e) {
+        } catch (Throwable e) {
           throw new IOException(file.getPath() + " could not be read: "
               + e.getMessage());
         } finally {
