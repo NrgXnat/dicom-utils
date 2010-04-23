@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2008 Washington University
+ * Copyright (c) 2008-2010 Washington University
  */
 package org.nrg.dcm;
 
@@ -19,7 +19,7 @@ import org.dcm4che2.io.StopTagInputHandler;
 
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie <karchie@wustl.edu>
  *
  */
 public final class DicomUtils {
