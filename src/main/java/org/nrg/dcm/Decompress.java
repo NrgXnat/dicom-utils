@@ -55,6 +55,7 @@ import java.util.regex.Pattern;
 import javax.imageio.IIOImage;
 import javax.imageio.ImageReader;
 import javax.imageio.ImageWriter;
+import javax.imageio.ImageIO;
 import javax.imageio.stream.FileImageInputStream;
 import javax.imageio.stream.FileImageOutputStream;
 import javax.imageio.stream.ImageInputStream;
@@ -94,15 +95,27 @@ import org.dcm4che2.image.ColorModelFactory;
 
 import org.apache.log4j.Logger;
 
+
 /**
  * Decompresses a dicom image. Accepts the dicom image from a file
  * or a dicom network stream.
+ * Currently only the following transfer syntaxes are supported:
+ *    1.2.840.10008.1.2.5	
+ *    1.2.840.10008.1.2.4.50	
+ *    1.2.840.10008.1.2.4.57	
+ *    1.2.840.10008.1.2.4.70	
+ *    1.2.840.10008.1.2.4.80	
+ *    1.2.840.10008.1.2.4.81	
+ *    1.2.840.10008.1.2.4.90	
+ *    1.2.840.10008.1.2.4.91	
+ *    1.2.840.10008.1.2.4.100	
  * @author Aditya Siram <aditya.siram@gmail.com>
  *
  */
 
 public  class Decompress {
     public static TransferSyntax destinationSyntax = TransferSyntax.valueOf(UID.ImplicitVRLittleEndian);
+    private final Logger logger = Logger.getLogger(Decompress.class);
 
     //--------------------------
     // Utility Functions
