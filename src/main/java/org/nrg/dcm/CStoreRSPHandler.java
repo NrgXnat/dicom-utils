@@ -1,15 +1,16 @@
 /**
- * Copyright (c) 2009 Washington University
+ * Copyright (c) 2009-2010 Washington University
  */
 package org.nrg.dcm;
 
-import org.apache.log4j.Logger;
 import org.dcm4che2.data.DicomObject;
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.net.Association;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie <karchie@wustl.edu>
  *
  */
 public class CStoreRSPHandler extends DimseRSPStatusHandler {
@@ -46,7 +47,7 @@ public class CStoreRSPHandler extends DimseRSPStatusHandler {
         setFailure(status, "Cannot understand", cmd.getString(Tag.ErrorComment));
         return;
       } else {
-        final Logger logger = Logger.getLogger(CStoreRSPHandler.class);
+        final Logger logger = LoggerFactory.getLogger(CStoreRSPHandler.class);
         logger.error(String.format("Unexpected RSP status %1$04x: %2s", status, cmd.getString(Tag.ErrorComment)));
         setFailure(status, "Noncompliant DIMSE error", cmd.getString(Tag.ErrorComment));
         return;

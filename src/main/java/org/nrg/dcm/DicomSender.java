@@ -22,11 +22,11 @@
  * Portions created by the Initial Developer are Copyright (C) 2002-2005
  * the Initial Developer. All Rights Reserved.
  *
- * Modifications are Copyright (c) 2006-2009 Washington University
+ * Modifications are Copyright (c) 2006-2010 Washington University
  * 
  * Contributor(s):
  * Gunter Zeilinger <gunterze@gmail.com>
- * Kevin Archie <karchie@npg.wustl.edu>
+ * Kevin Archie <karchie@wustl.edu>
  *
  * Alternatively, the contents of this file may be used under the terms of
  * either the GNU General Public License Version 2 or later (the "GPL"), or
@@ -69,13 +69,13 @@ import org.dcm4che2.net.DataWriterAdapter;
 import org.dcm4che2.net.NewThreadExecutor;
 import org.dcm4che2.net.NetworkApplicationEntity;
 import org.dcm4che2.net.TransferCapability;
-
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import static org.nrg.dcm.DimseRSPStatusHandler.ServiceStatus;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie <karchie@wustl.edu>
  * Minimal DICOM Storage Service SCU
  */
 public class DicomSender {
@@ -102,7 +102,7 @@ public class DicomSender {
   private static final String THREAD_EXECUTOR_NAME = "DicomSender";
 
 
-  private final Logger logger = Logger.getLogger(DicomSender.class);
+  private final Logger logger = LoggerFactory.getLogger(DicomSender.class);
 
   private Association assoc;
   private final String[] tsuids;
