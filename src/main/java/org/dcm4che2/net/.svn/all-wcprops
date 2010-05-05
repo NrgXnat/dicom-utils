@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/dicom/!svn/ver/43/DicomUtils/trunk/src/main/java/org/dcm4che2/net
+END
+NetworkConnectionBuilder.java
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/dicom/!svn/ver/43/DicomUtils/trunk/src/main/java/org/dcm4che2/net/NetworkConnectionBuilder.java
+END
+NetworkApplicationEntityBuilder.java
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/svn/dicom/!svn/ver/35/DicomUtils/trunk/src/main/java/org/dcm4che2/net/NetworkApplicationEntityBuilder.java
+END
