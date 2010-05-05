@@ -118,6 +118,7 @@ public class DicomDir {
 
 	// Add the instance record
         writer().addChildRecord(rec, instrec);
+	in.close();
         return n + 1;
     }
     
