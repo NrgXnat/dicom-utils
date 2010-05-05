@@ -11,9 +11,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.FilterInputStream;
-import java.io.DataOutputStream;
-import java.util.List;
-import java.util.Iterator;
 
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -21,7 +18,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.ByteArrayInputStream;
-import java.io.InputStream;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -35,23 +31,6 @@ import javax.imageio.stream.MemoryCacheImageOutputStream;
 import javax.imageio.stream.ImageOutputStreamImpl;;
 
 
-import java.net.MalformedURLException;
-import java.net.PasswordAuthentication;
-import java.net.URL;
-import java.net.HttpURLConnection;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.regex.Pattern;
-
 import javax.imageio.IIOImage;
 import javax.imageio.ImageReader;
 import javax.imageio.ImageWriter;
@@ -62,7 +41,7 @@ import javax.imageio.stream.ImageInputStream;
 import javax.imageio.stream.ImageOutputStream;
 import javax.imageio.spi.ImageInputStreamSpi;
 
-import static java.net.HttpURLConnection.*;
+
 
 import org.dcm4che2.data.BasicDicomObject;
 import org.dcm4che2.data.DicomObject;
@@ -74,26 +53,19 @@ import org.dcm4che2.util.ByteUtils;
 
 import org.dcm4che2.io.DicomOutputStream;
 import org.dcm4che2.io.DicomInputStream;
-import org.dcm4che2.io.ImageInputStreamAdapter;
-
-import org.dcm4che2.net.Association;
-import org.dcm4che2.net.DicomServiceException;
 import org.dcm4che2.net.PDVInputStream;
+
 import org.dcm4che2.data.TransferSyntax;
-import org.dcm4che2.util.CloseUtils;
 import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageReaderSpi;
 import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageWriterSpi;
-import org.dcm4che2.imageio.ImageReaderFactory;
-import org.dcm4che2.imageio.ImageWriterFactory;
-import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageReaderSpi;
 import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageReader;
-import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageWriterSpi;
 import org.dcm4che2.imageioimpl.plugins.dcm.DicomImageWriter;
 import org.dcm4che2.imageio.plugins.dcm.DicomStreamMetaData;
-import org.dcm4che2.imageio.plugins.dcm.DicomImageReadParam;
+
 import org.dcm4che2.image.ColorModelFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
@@ -115,7 +87,7 @@ import org.apache.log4j.Logger;
 
 public  class Decompress {
     public static TransferSyntax destinationSyntax = TransferSyntax.valueOf(UID.ImplicitVRLittleEndian);
-    private final Logger logger = Logger.getLogger(Decompress.class);
+    private static final Logger logger = LoggerFactory.getLogger(Decompress.class);
 
     //--------------------------
     // Utility Functions
@@ -140,18 +112,44 @@ public  class Decompress {
 
     public static byte [] file2Bytes (File in) throws IOException {
 	FileInputStream fis = new FileInputStream(in);
-	byte [] dicom_out_bytes = dicomObject2Bytes(dicomInputStream2DicomObject(new DicomInputStream(fis)));
-	fis.close();
-	return dicom_out_bytes;
+	boolean successful = false;
+	try {
+	    DicomInputStream dis = new DicomInputStream(fis);
+	    try {
+		byte [] dicom_out_bytes = dicomObject2Bytes(dicomInputStream2DicomObject(dis));
+		successful = true;
+		return dicom_out_bytes;
+	    }
+	    finally {
+		try {dis.close();} catch (IOException e) {
+		    if (successful) throw e;
+		    else logger.error("Unable to convert dicom file to bytes " + e);
+		}
+	    }
+	}
+	finally {
+	    try {fis.close();} catch (IOException e) {
+		logger.error("Unable to convert dicom file to bytes " + e);
+	    }
+	}
     }
 
     public static ByteArrayOutputStream dicomObject2ByteStream (DicomObject in, String tsuid) throws IOException {
 	ByteArrayOutputStream bos = new ByteArrayOutputStream();
 	DicomOutputStream dos = new DicomOutputStream(bos);
-	in.putString(Tag.TransferSyntaxUID, VR.UI, tsuid);
-	dos.writeDicomFile(in);
-	dos.close();
-	return bos;
+	boolean successful = false;
+	try {
+	    in.putString(Tag.TransferSyntaxUID, VR.UI, tsuid);
+	    dos.writeDicomFile(in);
+	    successful = true;
+	    return bos;
+	}
+	finally {
+	    try {dos.close();} catch (IOException e){
+		if (successful) throw e;
+		else logger.error("Unable to convert dicom object to byte stream : " + e);
+	    }
+	}
     }
 
     public static DicomObject dicomInputStream2DicomObject (DicomInputStream in) throws IOException {
@@ -169,19 +167,43 @@ public  class Decompress {
 
     public static File dicomObject2File (DicomObject in , File dst) throws IOException {
 	FileOutputStream fos = new FileOutputStream(dst);
-	DicomOutputStream dos = new DicomOutputStream(fos);
-	dos.writeDicomFile(in);
-	dos.close();
-	fos.close();
-	return dst;
+	boolean successful = false;
+	try {
+	    DicomOutputStream dos = new DicomOutputStream(fos);
+	    try {
+		dos.writeDicomFile(in);
+		successful = true;
+		return dst;
+	    }
+	    finally {
+		try {dos.close();} catch (IOException e){
+		    if (successful) throw e;
+		    else logger.error("Unable to convert dicom object to bytes : " + e);
+		}
+	    }
+	}
+	finally {
+	    try {fos.close();} catch (IOException e){
+		logger.error("Unable to convert dicom object to bytes : " + e);
+	    }
+	}
     }
 
     public static byte [] dicomObject2Bytes (DicomObject in) throws IOException {
 	ByteArrayOutputStream bos = new ByteArrayOutputStream ();
 	DicomOutputStream dos = new DicomOutputStream(bos);
-	dos.writeDicomFile(in);
-	dos.close();
-	return bos.toByteArray();
+	boolean successful = false;
+	try {
+	    dos.writeDicomFile(in);
+	    successful = true;
+	    return bos.toByteArray();
+	}
+	finally {
+	    try {dos.close();} catch (IOException e){
+		if (successful) throw e;
+		else logger.error("Unable to convert dicom object to bytes : " + e);
+	    }
+	}
     }
 
     //---------------------------------------------------------
@@ -210,49 +232,75 @@ public  class Decompress {
     public static DicomObject decompress_image (ByteArrayInputStream in, String tsuid) throws IOException {
 	// create a reader and set the input to the input stream just created.
 	DicomImageReader reader = (DicomImageReader) new DicomImageReaderSpi().createReaderInstance();
-	reader.setInput((ImageInputStream) ImageIO.createImageInputStream(in), true);
-	System.out.println(" Reader class " + reader.getClass());
+	boolean successful = false;
+	try {
+	    ImageInputStream reader_in = ImageIO.createImageInputStream(in);
+	    try {
+		reader.setInput(reader_in, true);
+		// pipe the output into a byte array through a DicomOutputStream
+		ByteArrayOutputStream baos = new ByteArrayOutputStream();
+		DicomOutputStream dos = new DicomOutputStream(baos);
+		try {
+		    MemoryCacheImageOutputStream mos = new MemoryCacheImageOutputStream(dos);
+		    try {
+			// hook the output stream into the image writer
+			DicomImageWriter writer = (DicomImageWriter) new DicomImageWriterSpi().createWriterInstance();
+			writer.setOutput(mos);
 
-	// pipe the output into a byte array through a DicomOutputStream
-	ByteArrayOutputStream baos = new ByteArrayOutputStream();
-	DicomOutputStream dos = new DicomOutputStream(baos);
-        MemoryCacheImageOutputStream mos = new MemoryCacheImageOutputStream(dos);
+			// copy the metadata from the incoming dicom object replacing the transfer
+			// syntax with the desired outgoing transfer syntax
+			DicomStreamMetaData in_meta = (DicomStreamMetaData) reader.getStreamMetadata();
+			DicomObject ds = in_meta.getDicomObject();
+			DicomStreamMetaData writeMeta = new DicomStreamMetaData();
+			DicomObject newDs = new BasicDicomObject();
+			ds.copyTo(newDs);
+			newDs.putString(Tag.TransferSyntaxUID, VR.UI, destinationSyntax.uid());
+			writeMeta.setDicomObject(newDs);
+			writer.prepareWriteSequence(writeMeta);
+	
+			// read and interpret the incoming image
+			int frames = ds.getInt(Tag.NumberOfFrames, 1);
+			for (int i = 0; i < frames ; i++) {
+			    WritableRaster r = (WritableRaster) reader.readRaster(i, null);
+			    ColorModel cm = ColorModelFactory.createColorModel(ds);
+			    BufferedImage bi = new BufferedImage(cm,r,false,null);
+			    IIOImage iio = new IIOImage(bi,null,null);
+			    writer.writeToSequence(iio,null);   
+			}
 
-	// hook the output stream into the image writer
-	DicomImageWriter writer = (DicomImageWriter) new DicomImageWriterSpi().createWriterInstance();
-	writer.setOutput(mos);
-	
-	// copy the metadata from the incoming dicom object replacing the transfer
-	// syntax with the desired outgoing transfer syntax
-	DicomStreamMetaData in_meta = (DicomStreamMetaData) reader.getStreamMetadata();
-	DicomObject ds = in_meta.getDicomObject();
-	DicomStreamMetaData writeMeta = new DicomStreamMetaData();
-	DicomObject newDs = new BasicDicomObject();
-	ds.copyTo(newDs);
-	newDs.putString(Tag.TransferSyntaxUID, VR.UI, destinationSyntax.uid());
-	writeMeta.setDicomObject(newDs);
-	writer.prepareWriteSequence(writeMeta);
-	
-	// read and interpret the incoming image
-	int frames = ds.getInt(Tag.NumberOfFrames, 1);
-	for (int i = 0; i < frames ; i++) {
-	    WritableRaster r = (WritableRaster) reader.readRaster(i, null);
-	    ColorModel cm = ColorModelFactory.createColorModel(ds);
-	    BufferedImage bi = new BufferedImage(cm,r,false,null);
-	    IIOImage iio = new IIOImage(bi,null,null);
-	    writer.writeToSequence(iio,null);   
+			// close off the image with a Delimitation item.
+			writer.endWriteSequence();
+
+			//return a new dicom object created using the bytes in the output stream
+			byte [] dicom_out_bytes = baos.toByteArray();
+			DicomObject dicom_out = bytes2DicomObject(dicom_out_bytes);
+		    
+			successful = true;
+			return dicom_out;
+		    }
+		    finally {
+			try {mos.close();} catch (IOException e) {
+			    if (successful) throw e;
+			    else logger.error ("Unable to decompress this dicom file " + e);
+			}
+		    }
+		}
+		finally {
+		    try {dos.close();} catch (IOException e) {
+			logger.error ("Unable to decompress this dicom file " + e);
+		    }
+		}
+	    }
+	    finally {
+		try {reader_in.close();} catch (IOException e) {
+		    logger.error ("Unable to decompress this dicom file " + e);
+		}
+	    }
 	}
-
-	// close off the image with a Delimitation item.
-	writer.endWriteSequence();
-
-	// close the output and input streams
-	in.close();
-	mos.close();
-
-	//return a new dicom object created using the bytes in the output stream
-	byte [] dicom_out_bytes = baos.toByteArray();
-	DicomObject dicom_out = bytes2DicomObject(dicom_out_bytes);
-	return dicom_out;
+	finally {
+	    try {reader.dispose();} catch (Throwable e) {
+		logger.error("Unable to decompress this dicom file " + e);
+	    }
+	}
     }
 }
