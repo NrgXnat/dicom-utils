@@ -24,7 +24,7 @@
   <groupId>org.nrg</groupId>
   <artifactId>DicomUtils</artifactId>
   <packaging>jar</packaging>
-  <version>1.0</version>
+  <version>1.1-SNAPSHOT</version>
   <name>DicomUtils</name>
   <url>http://nrg.wustl.edu</url>
   <dependencies>

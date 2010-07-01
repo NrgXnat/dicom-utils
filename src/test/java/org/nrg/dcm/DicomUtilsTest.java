@@ -5,9 +5,6 @@ package org.nrg.dcm;
 
 import junit.framework.TestCase;
 
-import java.util.Collection;
-import java.util.Arrays;
-
 
 /**
  * @author Kevin A. Archie <karchie@npg.wustl.edu>
@@ -27,16 +24,6 @@ public class DicomUtilsTest extends TestCase {
    */
   public void testGetStringRequired() {
     // fail("Not yet implemented");
-  }
-
-  /**
-   * Test method for {@link org.nrg.dcm.DicomUtils#join(java.lang.StringBuilder, java.util.Collection, java.lang.String)}.
-   */
-  public void testJoin() {
-    final Collection<String> c = Arrays.asList(new String[]{"1", "2", "3"});
-    final StringBuilder sb = new StringBuilder();
-    DicomUtils.join(sb, c, ", ");
-    assertEquals("1, 2, 3", sb.toString());
   }
 
   /**
