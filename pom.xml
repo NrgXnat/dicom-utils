@@ -6,9 +6,10 @@
   	<url>http://nrg.wustl.edu/fogbugz</url>
   </issueManagement>
   <ciManagement>
-  	<system>hudson</system>
-  	<url>http://nrg.wustl.edu/hudson</url>
   </ciManagement>
+  <scm>
+  	<url>http://hg.xnat.org/dicomutils</url>
+  </scm>
   <build>
     <plugins>
       <plugin>
@@ -24,7 +25,7 @@
   <groupId>org.nrg</groupId>
   <artifactId>DicomUtils</artifactId>
   <packaging>jar</packaging>
-  <version>1.1-SNAPSHOT</version>
+  <version>1.1.0</version>
   <name>DicomUtils</name>
   <url>http://nrg.wustl.edu</url>
   <repositories>
