@@ -23,39 +23,21 @@ import com.google.common.io.OutputSupplier;
 
 import junit.framework.TestCase;
 
+import static org.nrg.dcm.TestFiles.*;
 
 /**
  * @author Kevin A. Archie <karchie@wustl.edu>
  *
  */
 public class DicomUtilsTest extends TestCase {
-    private final static String samplePath = System.getProperty("sample.data.dir");
-    private final static String sampleFilename = "1.MR.head_DHead.4.23.20061214.091206.156000.8215318065.dcm";
-    private final static File origFile, origFileGz;
-    static {
-        final File sampleDir = new File(samplePath);
-        if (null != samplePath && sampleDir.isDirectory()) {
-            final File f = new File(sampleDir, sampleFilename);
-            origFile = f.isFile() ? f : null;
-            final File fgz = new File(sampleDir, sampleFilename + ".gz");
-            origFileGz = fgz.isFile() ? fgz : null;
-        } else {
-            origFile = origFileGz = null;
-        }
-        if (null == origFile && null == origFileGz) {
-            // TODO: retrieve sample data
-            throw new RuntimeException("Unable to find sample data: set system property sample.data.dir");
-        }
-    }
-
     private File sample, samplegz;
     private DicomObject o;
 
     public void setUp() throws IOException {
         sample = File.createTempFile("sample", ".dcm");
         sample.deleteOnExit();
-        if (null == origFile || !origFile.isFile()) {
-            final GZIPInputStream gzin = new GZIPInputStream(new FileInputStream(origFileGz));
+        if (null == sampleDicomFile || !sampleDicomFile.isFile()) {
+            final GZIPInputStream gzin = new GZIPInputStream(new FileInputStream(sampleDicomFileGzip));
             try {
                 Files.copy(new InputSupplier<InputStream>() {
                     public InputStream getInput() {
@@ -66,15 +48,15 @@ public class DicomUtilsTest extends TestCase {
                 gzin.close();
             }
         } else {
-            Files.copy(origFile, sample);
+            Files.copy(sampleDicomFile, sample);
         }
         
         samplegz = File.createTempFile("sample", ".dcm.gz");
         samplegz.deleteOnExit();
-        if (null == origFileGz || !origFileGz.isFile()) {
+        if (null == sampleDicomFileGzip || !sampleDicomFileGzip.isFile()) {
             final GZIPOutputStream gzout = new GZIPOutputStream(new FileOutputStream(samplegz));
             try {
-                Files.copy(origFile, new OutputSupplier<OutputStream>() {
+                Files.copy(sampleDicomFile, new OutputSupplier<OutputStream>() {
                     public OutputStream getOutput() {
                         return gzout;
                     }
@@ -83,7 +65,7 @@ public class DicomUtilsTest extends TestCase {
                 gzout.close();
             }
         } else {
-            Files.copy(origFileGz, samplegz);
+            Files.copy(sampleDicomFileGzip, samplegz);
         }
         
         o = DicomUtils.read(sample);
