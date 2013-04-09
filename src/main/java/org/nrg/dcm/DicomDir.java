@@ -130,6 +130,16 @@ public class DicomDir {
             in.setHandler(new StopTagInputHandler(Tag.PixelData));
             final DicomObject dcmobj = in.readDicomObject();
 
+            // If the Media Storage SOP Instance UID is null set it to the SOP Instance UID.
+            if(dcmobj.getString(Tag.MediaStorageSOPInstanceUID) == null){
+               dcmobj.putString(Tag.MediaStorageSOPInstanceUID, org.dcm4che2.data.VR.UI, dcmobj.getString(Tag.SOPInstanceUID));
+            }
+            
+            // If the Media Storage SOP Class UID is null, set it to the SOP Class UID.
+            if(dcmobj.getString(Tag.MediaStorageSOPClassUID) == null){
+               dcmobj.putString(Tag.MediaStorageSOPClassUID, org.dcm4che2.data.VR.UI, dcmobj.getString(Tag.SOPClassUID));
+            }
+
             // create the record hierarchy - each patient folder has a study folder, each
             // study has a series and each series has a set of instances (in this case images).
             final DicomObject patrec = ap.makePatientDirectoryRecord(dcmobj);
