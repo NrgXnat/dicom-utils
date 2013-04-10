@@ -11,6 +11,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 
+import org.dcm4che2.data.DicomObject;
+import org.dcm4che2.data.Tag;
+import org.dcm4che2.io.DicomOutputStream;
+
 import junit.framework.TestCase;
 
 import com.google.common.io.Files;
@@ -21,15 +25,28 @@ import com.google.common.io.InputSupplier;
  *
  */
 public class DicomDirTest extends TestCase {
-    private File sample;
+    private File sample, sample_headerless;
 
     public void testAddFile() throws IOException {
         final File ddf = File.createTempFile("DICOM", "DIR");
+        ddf.deleteOnExit();
         final DicomDir dd = new DicomDir(ddf);
+        dd.create();
         dd.addFile(sample);
         dd.close();
+        ddf.delete();
     }
-    
+
+    public void testAddHeaderlessFile() throws IOException {
+        final File ddf = File.createTempFile("DICOM", "DIR");
+        ddf.deleteOnExit();
+        final DicomDir dd = new DicomDir(ddf);
+        dd.create();
+        dd.addFile(sample_headerless);
+        dd.close();
+        ddf.delete();
+    } 
+
     /* (non-Javadoc)
      * @see junit.framework.TestCase#setUp()
      */
@@ -50,6 +67,16 @@ public class DicomDirTest extends TestCase {
         } else {
             Files.copy(sampleDicomFile, sample);
         }
+        
+        final DicomObject o = DicomUtils.read(sample);
+        sample_headerless = File.createTempFile("sample_headerless", ".dcm");
+        sample_headerless.deleteOnExit();
+        final DicomOutputStream dos = new DicomOutputStream(sample_headerless);
+        try {
+            dos.writeDataset(o, o.getString(Tag.TransferSyntaxUID));
+        } finally {
+            dos.close();
+        }
     }
 
     /* (non-Javadoc)
@@ -57,5 +84,6 @@ public class DicomDirTest extends TestCase {
      */
     protected void tearDown() {
         sample.delete();
+        sample_headerless.delete();
     }
 }
