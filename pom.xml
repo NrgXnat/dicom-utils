@@ -105,17 +105,17 @@
   </dependencies>
   <distributionManagement>
     <repository>
-      <id>XNAT Server</id>
+      <id>XNAT Artifactory</id>
       <name>XNAT Maven Library Release</name>
       <url>
-	http://maven.xnat.org/libs-release-local
+	http://nrgxnat.artifactoryonline.com/nrgxnat/libs-release-local
       </url>
     </repository>
     <snapshotRepository>
-      <id>XNAT Server</id>
+      <id>XNAT Artifactory</id>
       <name>XNAT Maven Library Snapshots</name>
       <url>
-	http://maven.xnat.org/libs-snapshot-local
+	http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot-local
       </url>
     </snapshotRepository>
   </distributionManagement>
