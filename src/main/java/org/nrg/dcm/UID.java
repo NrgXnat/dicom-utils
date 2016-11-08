@@ -1,5 +1,10 @@
-/**
- * Copyright (c) 2009 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.UID
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
@@ -10,7 +15,7 @@ import java.util.regex.Pattern;
  * DICOM Unique Identifier (UID)
  * See DICOM standard, PS 3.5 Section 9
  * (also PS 3.5 Annex C for examples)
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class UID implements Serializable, Comparable<UID> {

@@ -1,89 +1,70 @@
-/**
- * Copyright (c) 2013 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.DicomDirTest
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
-import static org.nrg.dcm.TestFiles.*;
+import com.google.common.io.Files;
+import org.dcm4che2.data.DicomObject;
+import org.dcm4che2.data.Tag;
+import org.dcm4che2.io.DicomOutputStream;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 
-import org.dcm4che2.data.DicomObject;
-import org.dcm4che2.data.Tag;
-import org.dcm4che2.io.DicomOutputStream;
-
-import junit.framework.TestCase;
-
-import com.google.common.io.Files;
-import com.google.common.io.InputSupplier;
-
 /**
- * @author Kevin A. Archie <karchie@wustl.edu>
- *
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  */
-public class DicomDirTest extends TestCase {
-    private File sample, sample_headerless;
+public class DicomDirTest extends TestFiles {
+    @Before
+    public void setUp() throws IOException {
+        _sample = copySampleFileToTestTarget(_sampleDicomFile);
 
+        _sampleHeaderless = File.createTempFile("sample_headerless", ".dcm");
+        _sampleHeaderless.deleteOnExit();
+
+        final DicomObject dicomObject = DicomUtils.read(_sample);
+        try (final DicomOutputStream output = new DicomOutputStream(_sampleHeaderless)) {
+            output.writeDataset(dicomObject, dicomObject.getString(Tag.TransferSyntaxUID));
+        }
+    }
+
+    @After
+    public void tearDown() {
+        _sample.delete();
+        _sampleHeaderless.delete();
+    }
+
+    @Test
     public void testAddFile() throws IOException {
-        final File ddf = File.createTempFile("DICOM", "DIR");
-        ddf.deleteOnExit();
-        final DicomDir dd = new DicomDir(ddf);
-        dd.create();
-        dd.addFile(sample);
-        dd.close();
-        ddf.delete();
+        addFile(_sample);
     }
 
+    @Test
     public void testAddHeaderlessFile() throws IOException {
+        addFile(_sampleHeaderless);
+    }
+
+    private void addFile(final File file) throws IOException {
         final File ddf = File.createTempFile("DICOM", "DIR");
         ddf.deleteOnExit();
+
         final DicomDir dd = new DicomDir(ddf);
         dd.create();
-        dd.addFile(sample_headerless);
+        dd.addFile(file);
         dd.close();
         ddf.delete();
-    } 
-
-    /* (non-Javadoc)
-     * @see junit.framework.TestCase#setUp()
-     */
-    protected void setUp() throws IOException {
-        sample = File.createTempFile("sample", ".dcm");
-        sample.deleteOnExit();
-        if (null == sampleDicomFile || !sampleDicomFile.isFile()) {
-            final GZIPInputStream gzin = new GZIPInputStream(new FileInputStream(sampleDicomFileGzip));
-            try {
-                Files.copy(new InputSupplier<InputStream>() {
-                    public InputStream getInput() {
-                        return gzin;
-                    }
-                }, sample);
-            } finally {
-                gzin.close();
-            }
-        } else {
-            Files.copy(sampleDicomFile, sample);
-        }
-        
-        final DicomObject o = DicomUtils.read(sample);
-        sample_headerless = File.createTempFile("sample_headerless", ".dcm");
-        sample_headerless.deleteOnExit();
-        final DicomOutputStream dos = new DicomOutputStream(sample_headerless);
-        try {
-            dos.writeDataset(o, o.getString(Tag.TransferSyntaxUID));
-        } finally {
-            dos.close();
-        }
     }
 
-    /* (non-Javadoc)
-     * @see junit.framework.TestCase#tearDown()
-     */
-    protected void tearDown() {
-        sample.delete();
-        sample_headerless.delete();
-    }
+    private File _sample;
+    private File _sampleHeaderless;
 }

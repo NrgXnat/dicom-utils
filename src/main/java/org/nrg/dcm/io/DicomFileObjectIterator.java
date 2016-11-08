@@ -1,5 +1,10 @@
-/**
- * Copyright (c) 2013 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.io.DicomFileObjectIterator
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm.io;
 
@@ -17,7 +22,7 @@ import org.nrg.dcm.DicomUtils;
 
 
 /**
- * @author Kevin A. Archie <karchie@wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public class DicomFileObjectIterator implements Iterator<Map.Entry<File,DicomObject>> {

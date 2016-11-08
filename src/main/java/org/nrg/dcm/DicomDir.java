@@ -30,8 +30,6 @@ import org.slf4j.LoggerFactory;
  * Essentially a pared down version of dcm4che's DcmDir tool
  * found at ../dcm4che-tool/dcm4che-tool-dcmdir of the dcm4che 2.0.22
  * distribution
- * @author Aditya Siram <aditya.siram@gmail.com>
- *
  */
 
 public class DicomDir {

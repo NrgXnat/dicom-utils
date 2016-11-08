@@ -1,10 +1,15 @@
-/**
- * Copyright (c) 2009 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.CStoreException
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public final class CStoreException extends DicomServiceException {

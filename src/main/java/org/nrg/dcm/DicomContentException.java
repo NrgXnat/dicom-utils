@@ -1,37 +1,41 @@
-/**
- * Copyright (c) 2008 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.DicomContentException
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
- *
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  */
 public class DicomContentException extends Exception {
   private final static long serialVersionUID = 1L;
   
   /**
-   * 
+   * Default constructor.
    */
   public DicomContentException() { super(); }
 
   /**
-   * @param message
+   * @param message    Message to set for the exception.
    */
   public DicomContentException(final String message) {
     super(message);
   }
 
   /**
-   * @param cause
+   * @param cause    Cause to set for the exception.
    */
   public DicomContentException(final Throwable cause) {
     super(cause);
   }
 
   /**
-   * @param message
-   * @param cause
+   * @param message    Message to set for the exception.
+   * @param cause    Cause to set for the exception.
    */
   public DicomContentException(final String message, final Throwable cause) {
     super(message, cause);

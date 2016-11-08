@@ -1,5 +1,10 @@
-/**
- * Copyright (c) 2009-2010 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.CStoreRSPHandler
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
@@ -10,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author Kevin A. Archie <karchie@wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public class CStoreRSPHandler extends DimseRSPStatusHandler {

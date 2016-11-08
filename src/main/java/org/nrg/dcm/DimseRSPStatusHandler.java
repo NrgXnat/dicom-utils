@@ -1,5 +1,10 @@
-/**
- * Copyright (c) 2009 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.DimseRSPStatusHandler
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
 
@@ -8,7 +13,7 @@ import org.dcm4che2.net.Association;
 import org.dcm4che2.net.DimseRSPHandler;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public abstract class DimseRSPStatusHandler extends DimseRSPHandler {

@@ -16,7 +16,7 @@ import java.util.HashSet;
 import junit.framework.TestCase;
 
 /**
- * @author Kevin A. Archie <karchie@npg.wustl.edu>
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  *
  */
 public class NetworkApplicationEntityBuilderTest extends TestCase {

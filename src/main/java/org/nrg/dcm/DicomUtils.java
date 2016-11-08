@@ -1,17 +1,12 @@
-/**
- * Copyright (c) 2008-2011 Washington University
+/*
+ * DicomUtils: org.nrg.dcm.DicomUtils
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2016, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
  */
 package org.nrg.dcm;
-
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URL;
-import java.util.zip.GZIPInputStream;
 
 import org.dcm4che2.data.DicomObject;
 import org.dcm4che2.data.Tag;
@@ -20,17 +15,23 @@ import org.dcm4che2.io.DicomInputHandler;
 import org.dcm4che2.io.DicomInputStream;
 import org.dcm4che2.io.StopTagInputHandler;
 
+import java.io.*;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.util.zip.GZIPInputStream;
 
 /**
- * @author Kevin A. Archie <karchie@wustl.edu>
- *
+ * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
  */
 public final class DicomUtils {
     private final static String GZIP_SUFFIX = ".gz";
-    private DicomUtils() {}   // prevent instantiation
+
+    private DicomUtils() {
+    }   // prevent instantiation
 
     public static String getStringRequired(final DicomObject o, final int tag)
-    throws RequiredAttributeUnsetException {
+            throws RequiredAttributeUnsetException {
         final String v = o.getString(tag);
         if (null == v || "".equals(v)) {
             throw new RequiredAttributeUnsetException(o, tag);
@@ -51,18 +52,19 @@ public final class DicomUtils {
             return null;
         }
     }
-    
+
     /**
      * Reads a new DicomObject from the given InputStream
-     * @param in InputStream from which the object will be read
+     *
+     * @param in      InputStream from which the object will be read
      * @param handler determines whether next DICOM element should be read
      * @return new DicomObject
-     * @throws IOException
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final InputStream in, final DicomInputHandler handler)
-    throws IOException {
-        IOException ioexception = null;
-        final BufferedInputStream bin = new BufferedInputStream(in);
+            throws IOException {
+        IOException               ioexception = null;
+        final BufferedInputStream bin         = new BufferedInputStream(in);
         try {
             final DicomInputStream din = new DicomInputStream(bin);
             try {
@@ -97,38 +99,41 @@ public final class DicomUtils {
 
     /**
      * Reads a new DicomObject from the given InputStream
-     * @param in InputStream from which the object will be read
+     *
+     * @param in     InputStream from which the object will be read
      * @param maxTag last DICOM attribute to be included in the object
      * @return new DicomObject
-     * @throws IOException
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final InputStream in, final int maxTag)
-    throws IOException {
+            throws IOException {
         return read(in, getStopTagInputHandler(maxTag));
     }
 
     /**
      * Reads a complete new DicomObject from the given InputStream
+     *
      * @param in InputStream from which the object will be read
      * @return new DicomObject
-     * @throws IOException
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final InputStream in)
-    throws IOException {
+            throws IOException {
         return read(in, null);
     }
 
 
     /**
      * Reads the named file into a new DicomObject
-     * @param file File to be read
+     *
+     * @param file    File to be read
      * @param handler determines whether next DICOM element should be read
-     * @return new DicomObject 
-     * @throws IOException
+     * @return new DicomObject
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final File file, final DicomInputHandler handler)
-    throws IOException {
-        InputStream fin = new FileInputStream(file);
+            throws IOException {
+        InputStream fin         = new FileInputStream(file);
         IOException ioexception = null;
         try {
             if (file.getName().endsWith(GZIP_SUFFIX)) {
@@ -148,21 +153,23 @@ public final class DicomUtils {
 
     /**
      * Reads the named file into a new DicomObject
-     * @param file File to be read
+     *
+     * @param file   File to be read
      * @param maxTag last tag to be included in the object
-     * @return new DicomObject 
-     * @throws IOException
+     * @return new DicomObject
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final File file, final int maxTag)
-    throws IOException {
+            throws IOException {
         return read(file, getStopTagInputHandler(maxTag));
     }
 
     /**
      * Reads the complete named file into a new DicomObject
+     *
      * @param file File to be read
      * @return new DicomObject
-     * @throws IOException
+     * @throws IOException When an error occurs reading or writing data.
      */
     public static DicomObject read(final File file) throws IOException {
         return read(file, null);
@@ -170,19 +177,19 @@ public final class DicomUtils {
 
     /**
      * Reads a DicomObject from the named resource.
-     * @param uri URI of the resource to be read
-     * @param determines whether next DICOM element should be read
-     * @return new DicomObject 
-     * @throws IOException
+     *
+     * @param uri     URI of the resource to be read
+     * @param handler The handler for DICOM.
+     * @return The new DicomObject
+     * @throws IOException When an error occurs reading or writing data.
      */
-    public static DicomObject read(final URI uri, final DicomInputHandler handler)
-    throws IOException,MalformedURLException {
+    public static DicomObject read(final URI uri, final DicomInputHandler handler) throws IOException {
         if ("file".equals(uri.getScheme())) {
             return org.nrg.dcm.DicomUtils.read(new File(uri), handler);
-        } else if (uri.isAbsolute()){
-            final URL url = uri.toURL();
-            final InputStream in = url.openStream();
-            IOException ioexception = null;
+        } else if (uri.isAbsolute()) {
+            final URL         url         = uri.toURL();
+            final InputStream in          = url.openStream();
+            IOException       ioexception = null;
             try {
                 return org.nrg.dcm.DicomUtils.read(in, handler);
             } catch (IOException e) {
@@ -191,7 +198,7 @@ public final class DicomUtils {
                 try {
                     in.close();
                 } catch (IOException e) {
-                    throw ioexception = (null == ioexception) ? e : ioexception;
+                    throw (null == ioexception) ? e : ioexception;
                 }
             }
         } else {
@@ -201,27 +208,30 @@ public final class DicomUtils {
 
     /**
      * Reads a DicomObject from the named resource.
-     * @param uri URI of the resource to be read
+     *
+     * @param uri    URI of the resource to be read
      * @param maxTag last tag to be included in the object
-     * @return new DicomObject 
-     * @throws IOException
+     * @return new DicomObject
+     * @throws IOException When an error occurs reading or writing data.
      */
-    public static DicomObject read(final URI uri, final int maxTag)
-    throws IOException,MalformedURLException {
+    public static DicomObject read(final URI uri, final int maxTag) throws IOException {
         return read(uri, getStopTagInputHandler(maxTag));
     }
 
     /**
      * Reads a complete DicomObject from the named resource.
+     *
      * @param uri URI of the resource to be read
-     * @return new DicomObject 
-     * @throws IOException
+     * @return new DicomObject
+     * @throws IOException When an error occurs reading or writing data.
      */
-    public static DicomObject read(final URI uri)
-    throws IOException,MalformedURLException {
+    public static DicomObject read(final URI uri) throws IOException {
         return read(uri, null);
     }
 
+    public static URI getQualifiedUri(final String address) throws URISyntaxException {
+        return address.startsWith("/") ? new URI("file://" + address) : new URI(address);
+    }
 
     public static StringBuilder stripTrailingChars(final StringBuilder sb, final char toStrip) {
         for (int i = sb.length() - 1; i >= 0 && toStrip == sb.charAt(i); i--) {
