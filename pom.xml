@@ -1,7 +1,7 @@
 <!--
   ~ DicomUtils: pom.xml
   ~ XNAT http://www.xnat.org
-  ~ Copyright (c) 2016, Washington University School of Medicine
+  ~ Copyright (c) 2019, Washington University School of Medicine
   ~ All Rights Reserved
   ~
   ~ Released under the Simplified BSD.
@@ -14,12 +14,12 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.6-SNAPSHOT</version>
+        <version>1.7.6</version>
         <relativePath/>
     </parent>
 
     <artifactId>DicomUtils</artifactId>
-    <version>1.4.0-SNAPSHOT</version>
+    <version>1.4.0</version>
 
     <name>DicomUtils</name>
     <url>http://nrg.wustl.edu</url>
